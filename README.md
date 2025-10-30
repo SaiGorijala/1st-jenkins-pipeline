@@ -27,6 +27,11 @@ sudo apt install jenkins -y
 sudo systemctl enable jenkins
 sudo systemctl start jenkins
 ```
+
+<img width="1543" height="250" alt="Image" src="https://github.com/user-attachments/assets/29a8d834-c5f6-4894-8833-4652f1c41e2e" />
+
+<img width="1800" height="274" alt="Image" src="https://github.com/user-attachments/assets/e8471a52-b3b8-43ec-a323-1cd0db30241c" />
+
 ---
 ## 2. Jenkins Login & Initial Configuration
 1. Open a browser and go to: `http://:8080`
@@ -41,6 +46,10 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
 sudo systemctl status jenkins
 ```
+![Image](https://github.com/user-attachments/assets/02443b09-9c50-4889-a454-1c10e9eccf05)
+
+<img width="1062" height="953" alt="Image" src="https://github.com/user-attachments/assets/db656e55-6661-46ad-be2a-10724df34485" />
+
 ---
 ## 3. Job 1 — Clone Job
 ### Purpose
@@ -55,6 +64,10 @@ rm -rf Java-Web-Calculator-App
 git clone https://github.com/SaiGorijala/Java-Web-Calculator-App.git
 ```
 - Post-build Action: Trigger next job → `Test job`
+
+<img width="746" height="828" alt="Image" src="https://github.com/user-attachments/assets/e9736027-2432-48bd-949b-d900eda2c1e4" />
+<img width="1322" height="513" alt="Image" src="https://github.com/user-attachments/assets/9ac77549-b51f-46b8-9add-47c82998d207" />
+
 ---
 ## 4. Job 2 — Test Job
 **Purpose:** To validate the Maven project structure and dependencies.
@@ -67,6 +80,11 @@ cd Java-Web-Calculator-App
 mvn validate
 ```
 - Post-build Action: Trigger next job → `Build job`
+
+<img width="807" height="842" alt="Image" src="https://github.com/user-attachments/assets/c46729a5-6952-48bd-b388-3112db2b8d27" />
+
+<img width="1327" height="500" alt="Image" src="https://github.com/user-attachments/assets/2f096d31-5a62-4496-bab7-7250ba056ea9" />
+
 ---
 ## 5. Job 3 — Build Job
 **Purpose:** To compile and package the Maven project into a `.war` file.
@@ -78,6 +96,13 @@ mvn validate
 cd Java-Web-Calculator-App
 mvn clean package
 ```
+
+<img width="754" height="782" alt="Image" src="https://github.com/user-attachments/assets/4f2a2214-a8f4-440b-9140-5eb57059674e" />
+
+<img width="1401" height="417" alt="Image" src="https://github.com/user-attachments/assets/ad04ff15-f98d-4c73-8128-4377535371bc" />
+
+<img width="1322" height="513" alt="Image" src="https://github.com/user-attachments/assets/086b009a-66c3-4cb7-9d80-ac6bf9d3997c" />
+
 ---
 ## 6. Pipeline Integration
 A Jenkins pipeline was configured to run automatically when code changes are committed to
@@ -88,6 +113,17 @@ GitHub.
 3. Build-job → packages `.war` file.
 When a version (e.g., 0.0.2 → 0.0.3) is committed, Jenkins triggers the full 3-job pipeline
 automatically.
+
+
+this are the three jobs which are creatd to intyegrate with the pipeline
+
+<img width="1199" height="206" alt="Image" src="https://github.com/user-attachments/assets/463cd00f-4f95-4bd7-84c2-792b8f65dbad" />
+
+The final resulf of the pipeline flow
+
+<img width="1565" height="916" alt="Image" src="https://github.com/user-attachments/assets/429cc948-31d9-4569-8b24-2342ed3fdc44" />
+
+
 ---
 ## 7. Final Verification
 **Observations**
@@ -100,6 +136,12 @@ automatically.
 ```
 /var/lib/jenkins/workspace/Clone-job/Java-Web-Calculator-App/target/
 ```
+This is wherw the code has been cloned
+
+
+<img width="807" height="64" alt="Image" src="https://github.com/user-attachments/assets/3e5921a9-f594-4105-adc2-625c347e4486" />
+
+
 ---
 ## Outcome
 | Stage | Description | Status |
